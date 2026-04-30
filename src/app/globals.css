@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-green: #1f4e3d;
+  --color-brand-green-light: #448b6c;
+  --color-brand-green-dark: #102e23;
+  --color-brand-gold: #d4af37;
+  --color-brand-gold-light: #e6c863;
+  
+  /* Changed cream to a very soft mint green for hara-bhara theme */
+  --color-brand-cream: #f2f9f5;
+  --color-brand-cream-dark: #e0eee6;
+  
+  --color-brand-white: #ffffff;
+  --color-brand-black: #0c1510;
+  
+  --font-sans: var(--font-inter);
+}
+
+:root {
+  --background: var(--color-brand-cream);
+  --foreground: var(--color-brand-black);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
