@@ -8,11 +8,11 @@ export default function Testimonials() {
   const { testimonials } = siteContent;
 
   return (
-    <section className="py-24 bg-brand-cream-dark relative overflow-hidden">
+    <section className="py-16 bg-brand-cream-dark relative overflow-hidden">
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-white rounded-full blur-[120px] opacity-60 pointer-events-none"></div>
       
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

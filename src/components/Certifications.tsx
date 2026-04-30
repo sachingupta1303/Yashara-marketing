@@ -8,7 +8,7 @@ export default function Certifications() {
   const { certifications } = siteContent;
 
   return (
-    <section className="py-20 bg-brand-white relative border-t border-brand-green/10">
+    <section className="py-14 bg-brand-white relative border-t border-brand-green/10">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-12">
           

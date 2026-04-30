@@ -2,12 +2,14 @@
 
 import { useState, useEffect } from "react";
 import { siteContent } from "@/data/content";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { header } = siteContent;
+  const { header, contact } = siteContent;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,86 +19,150 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Primary links shown in desktop nav (keep it clean — max 5-6)
+  const primaryLinks = header.navLinks.filter(link =>
+    ["Home", "About", "Products", "Zaara Brand", "Quality", "Contact"].includes(link.name)
+  );
+
   return (
-    <header
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-brand-white/95 backdrop-blur-md shadow-sm py-3"
-          : "bg-brand-cream/80 backdrop-blur-sm py-5 border-b border-brand-green/10"
-      }`}
-    >
-      <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-        {/* Logo Area */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-brand-green rounded-full flex items-center justify-center text-brand-gold font-bold text-2xl italic shadow-md">
-            Y
-          </div>
-          <div>
-            <a href="#" className="text-2xl font-bold text-brand-green-dark leading-none block">
-              {header.logoText}
+    <>
+      {/* Top Bar — subtle info strip */}
+      <div className="fixed top-0 w-full z-[60] bg-brand-green-dark text-brand-white text-[11px] font-semibold tracking-wide">
+        <div className="container mx-auto px-4 md:px-6 flex justify-between items-center py-2">
+          <span className="hidden sm:inline opacity-80">Sole Authorized Importer of Zaara Basmati in Sri Lanka</span>
+          <span className="sm:hidden opacity-80 text-[10px]">Official Zaara Importer — Sri Lanka</span>
+          <div className="flex items-center gap-4">
+            <a href={`tel:${contact.hotline[0].replace(/[^0-9+]/g, '')}`} className="flex items-center gap-1.5 hover:text-brand-gold transition-colors">
+              <Phone className="w-3 h-3" />
+              <span>{contact.hotline[0]}</span>
             </a>
-            <span className="text-[10px] uppercase tracking-widest text-brand-black/50 font-bold block mt-1">
-              {header.tagline}
-            </span>
           </div>
         </div>
-
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex gap-6 items-center">
-          {header.navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-sm font-semibold text-brand-black/80 hover:text-brand-green transition-colors"
-            >
-              {link.name}
-            </a>
-          ))}
-        </nav>
-
-        {/* Desktop CTA */}
-        <div className="hidden lg:block">
-          <a
-            href="#contact"
-            className="bg-brand-green text-brand-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-brand-green-dark transition-all hover:shadow-lg hover:shadow-brand-green/20"
-          >
-            {header.cta}
-          </a>
-        </div>
-
-        {/* Mobile Menu Toggle */}
-        <button
-          className="lg:hidden text-brand-green-dark p-2"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
       </div>
 
-      {/* Mobile Navigation */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 w-full bg-brand-white shadow-2xl border-t border-brand-cream-dark max-h-[80vh] overflow-y-auto">
-          <div className="flex flex-col py-4 px-6 gap-2">
-            {header.navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-brand-black hover:text-brand-green hover:bg-brand-green/5 text-lg font-medium py-3 px-4 rounded-xl transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="bg-brand-green text-brand-white text-center px-6 py-4 mt-4 rounded-xl font-bold text-lg"
-            >
-              {header.cta}
+      {/* Main Navbar */}
+      <header
+        className={`fixed w-full z-50 transition-all duration-500 ${
+          isScrolled
+            ? "top-0 py-3 bg-brand-white/95 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.06)] border-b border-brand-green/5"
+            : "top-[36px] py-4 bg-brand-white/80 backdrop-blur-md"
+        }`}
+      >
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="flex justify-between items-center">
+            {/* Logo Area */}
+            <a href="#home" className="flex items-center gap-3 group flex-shrink-0">
+              <div className="relative w-10 h-10 md:w-11 md:h-11 overflow-hidden rounded-full border-2 border-brand-gold/30 shadow-sm transition-all duration-500 group-hover:border-brand-gold group-hover:shadow-md">
+                <Image
+                  src={header.logoImage}
+                  alt="Yashara Marketing Logo"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <div className="hidden sm:block">
+                <span className="text-lg md:text-xl font-bold text-brand-green-dark leading-none block tracking-tight">
+                  {header.logoText}
+                </span>
+                <span className="text-[9px] uppercase font-bold tracking-[0.15em] text-brand-black/40 block mt-0.5">
+                  {header.tagline}
+                </span>
+              </div>
             </a>
+
+            {/* Desktop Navigation — clean, spaced out */}
+            <nav className="hidden lg:flex items-center gap-1">
+              {primaryLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="relative px-4 py-2 text-[13px] font-semibold text-brand-black/70 hover:text-brand-green-dark rounded-lg hover:bg-brand-green/5 transition-all duration-300 group"
+                >
+                  {link.name}
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-brand-gold rounded-full transition-all duration-300 group-hover:w-6"></span>
+                </a>
+              ))}
+            </nav>
+
+            {/* Desktop CTA */}
+            <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
+              <a
+                href="#contact"
+                className="bg-brand-green text-brand-white px-6 py-2.5 rounded-full text-[13px] font-bold hover:bg-brand-green-dark transition-all hover:shadow-lg hover:shadow-brand-green/15 active:scale-[0.97]"
+              >
+                {header.cta}
+              </a>
+            </div>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              className="lg:hidden w-10 h-10 flex items-center justify-center text-brand-green-dark rounded-xl hover:bg-brand-green/5 transition-colors"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              <AnimatePresence mode="wait">
+                {mobileMenuOpen ? (
+                  <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                    <X size={24} />
+                  </motion.div>
+                ) : (
+                  <motion.div key="open" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                    <Menu size={24} />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </button>
           </div>
         </div>
-      )}
-    </header>
+
+        {/* Mobile Navigation */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="lg:hidden absolute top-full left-0 w-full bg-brand-white/98 backdrop-blur-xl shadow-2xl border-t border-brand-green/5 overflow-hidden"
+            >
+              <div className="container mx-auto px-4 py-4">
+                <div className="flex flex-col gap-1">
+                  {header.navLinks.map((link, idx) => (
+                    <motion.a
+                      key={link.name}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: idx * 0.04 }}
+                      className="text-brand-green-dark hover:text-brand-green hover:bg-brand-green/5 font-semibold py-3.5 px-5 rounded-xl transition-all text-[15px] active:scale-[0.98]"
+                    >
+                      {link.name}
+                    </motion.a>
+                  ))}
+                </div>
+                <div className="mt-4 pt-4 border-t border-brand-green/5 flex flex-col gap-3">
+                  <a
+                    href="#contact"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="bg-brand-green text-brand-white text-center py-4 rounded-2xl font-bold text-[15px] shadow-lg shadow-brand-green/15 active:scale-[0.97] transition-transform"
+                  >
+                    {header.cta}
+                  </a>
+                  <a
+                    href={`tel:${contact.hotline[0].replace(/[^0-9+]/g, '')}`}
+                    className="flex items-center justify-center gap-2 text-brand-green-dark font-semibold py-3 text-sm"
+                  >
+                    <Phone className="w-4 h-4" />
+                    {contact.hotline[0]}
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+    </>
   );
 }

@@ -8,9 +8,9 @@ export default function WhyChooseUs() {
   const { whyChooseUs } = siteContent;
 
   return (
-    <section id="why-us" className="py-24 bg-brand-cream/50 relative border-t border-brand-green/10">
+    <section id="why-us" className="py-16 bg-brand-cream/50 relative border-t border-brand-green/10">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
