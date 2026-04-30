@@ -24,16 +24,7 @@ export default function Quality() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-base font-medium text-brand-green mb-3 leading-relaxed"
-          >
-            {quality.content}
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.15 }}
-            className="text-sm text-brand-black/50 max-w-xl mx-auto"
+            className="text-base md:text-lg text-brand-black/70 font-medium"
           >
             {quality.subtitle}
           </motion.p>
@@ -42,20 +33,20 @@ export default function Quality() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="w-16 h-1 bg-brand-gold mx-auto rounded-full mt-5"
+            className="w-16 h-1 bg-brand-gold mx-auto rounded-full mt-6"
           ></motion.div>
         </div>
 
         <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {quality.steps.map((step, index) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {quality.steps.map((step: any, index: number) => (
               <motion.div
                 key={step.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.07 }}
-                className="bg-brand-cream/30 rounded-2xl p-6 border border-brand-green/5 hover:border-brand-gold/30 hover:shadow-md hover:bg-brand-white transition-all duration-300 relative group"
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+                className="bg-brand-cream/20 rounded-2xl p-6 border border-brand-green/5 hover:border-brand-gold/30 hover:bg-brand-white transition-all duration-300 relative group"
               >
                 <div className="absolute top-4 right-4 text-4xl font-black text-brand-green/5 group-hover:text-brand-green/10 transition-colors select-none">
                   {step.id}
@@ -64,7 +55,7 @@ export default function Quality() {
                   <div className="w-10 h-10 bg-brand-green rounded-xl flex items-center justify-center text-brand-white mb-4 shadow-sm group-hover:bg-brand-gold transition-colors">
                     <CheckCircle className="w-5 h-5" />
                   </div>
-                  <h3 className="text-base font-bold text-brand-green-dark mb-2">
+                  <h3 className="text-lg font-bold text-brand-green-dark mb-2">
                     {step.title}
                   </h3>
                   <p className="text-brand-black/60 leading-relaxed text-sm">

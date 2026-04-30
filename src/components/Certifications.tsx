@@ -10,38 +10,38 @@ export default function Certifications() {
   return (
     <section className="py-14 bg-brand-white relative border-t border-brand-green/10">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-12">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
           
           <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="md:w-1/3 text-center md:text-left"
+            className="lg:w-1/3 text-center lg:text-left"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-brand-green-dark mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-brand-green-dark mb-4 tracking-tight">
               {certifications.title}
             </h2>
-            <div className="w-16 h-1 bg-brand-gold mx-auto md:mx-0 rounded-full mb-6"></div>
-            <p className="text-brand-black/60">
+            <div className="w-16 h-1 bg-brand-gold mx-auto lg:mx-0 rounded-full mb-6"></div>
+            <p className="text-brand-black/60 font-medium">
               Committed to maintaining the highest industry standards across our entire supply chain.
             </p>
           </motion.div>
 
-          <div className="md:w-2/3 grid grid-cols-2 md:grid-cols-4 gap-4 w-full">
-            {certifications.badges.map((badge, idx) => (
+          <div className="lg:w-2/3 grid grid-cols-2 md:grid-cols-5 gap-4 w-full">
+            {certifications.badges.map((badge: any, idx: number) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="bg-brand-cream/50 border border-brand-cream-dark p-6 rounded-2xl flex flex-col items-center text-center hover:bg-brand-white hover:shadow-lg hover:border-brand-gold/30 transition-all group"
+                transition={{ delay: idx * 0.05 }}
+                className="bg-brand-cream/30 border border-brand-green/5 p-4 rounded-2xl flex flex-col items-center text-center hover:bg-brand-white hover:shadow-md transition-all duration-300 group"
               >
-                <div className="w-16 h-16 bg-brand-white rounded-full flex items-center justify-center text-brand-green-dark shadow-sm mb-4 group-hover:scale-110 transition-transform">
-                  <ShieldCheck className="w-8 h-8" />
+                <div className="w-10 h-10 bg-brand-white rounded-lg flex items-center justify-center text-brand-green-dark shadow-sm mb-3">
+                  <ShieldCheck className="w-5 h-5 text-brand-gold" />
                 </div>
-                <h4 className="font-bold text-brand-green-dark text-sm mb-1">{badge.title}</h4>
-                <p className="text-xs text-brand-black/50 uppercase tracking-wider">{badge.description}</p>
+                <h4 className="font-bold text-brand-green-dark text-[11px] mb-1 leading-tight">{badge.title}</h4>
+                <p className="text-[9px] text-brand-black/40 uppercase font-black tracking-widest">{badge.description}</p>
               </motion.div>
             ))}
           </div>

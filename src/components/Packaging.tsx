@@ -13,19 +13,19 @@ export default function Packaging() {
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="text-center mb-10 max-w-3xl mx-auto">
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold text-brand-green-dark mb-6"
+            className="text-3xl md:text-4xl font-bold text-brand-green-dark mb-4 tracking-tight"
           >
             {packaging.title}
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-lg md:text-xl text-brand-black/70 font-medium"
+            className="text-base md:text-lg text-brand-black/70 font-medium"
           >
             {packaging.subtitle}
           </motion.p>
@@ -34,47 +34,53 @@ export default function Packaging() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="w-24 h-1 bg-brand-green mx-auto rounded-full mt-8"
+            className="w-16 h-1 bg-brand-green mx-auto rounded-full mt-6"
           ></motion.div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {packaging.options.map((option, index) => (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {packaging.options.map((option: any, index: number) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
-              className="bg-brand-white rounded-[2.5rem] shadow-md border border-brand-cream-dark hover:shadow-2xl transition-all duration-300 group flex flex-col overflow-hidden"
+              className="bg-brand-white rounded-3xl shadow-sm border border-brand-green/5 hover:shadow-lg transition-all duration-300 group flex flex-col overflow-hidden"
             >
-              <div className="aspect-square relative bg-brand-cream/20 p-10 overflow-hidden">
+              <div className="aspect-square relative bg-brand-cream/20 p-8 overflow-hidden">
                 <div className="relative w-full h-full">
-                  <Image
-                    src={option.image}
-                    alt={option.title}
-                    fill
-                    className="object-contain transition-transform duration-700 group-hover:scale-110 drop-shadow-lg"
-                  />
+                  {option.image ? (
+                    <Image
+                      src={option.image}
+                      alt={option.title}
+                      fill
+                      className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center rounded-xl bg-brand-cream/30">
+                      <span className="text-xs font-bold text-brand-green/50 uppercase tracking-widest">
+                        Image coming soon
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
               
-              <div className="p-8 flex flex-col flex-grow">
-                <h3 className="text-2xl font-bold text-brand-green-dark mb-3 group-hover:text-brand-green transition-colors">
+              <div className="p-6 flex flex-col flex-grow">
+                <h3 className="text-xl font-bold text-brand-green-dark mb-2 group-hover:text-brand-green transition-colors">
                   {option.title}
                 </h3>
-                <p className="text-brand-black/70 mb-8 flex-grow text-sm leading-relaxed">
-                  {option.description}
-                </p>
                 
-                <div className="pt-6 border-t border-brand-cream-dark mt-auto">
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-brand-gold/10 flex items-center justify-center text-brand-gold flex-shrink-0">
-                      <Users className="w-5 h-5" />
+                <div className="pt-4 border-t border-brand-green/5 mt-auto">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-brand-gold/10 flex items-center justify-center text-brand-gold flex-shrink-0">
+                      <Users className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-[10px] text-brand-black/40 uppercase font-black tracking-widest block mb-0.5">Suitable For</span>
-                      <span className="text-sm font-bold text-brand-green-dark">{option.suitableFor}</span>
+                      <span className="text-[9px] text-brand-black/40 uppercase font-black tracking-widest block">Suitable For</span>
+                      <span className="text-xs font-bold text-brand-green-dark">{option.suitableFor}</span>
                     </div>
                   </div>
                 </div>
