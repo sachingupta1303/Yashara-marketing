@@ -6,6 +6,7 @@ export const siteContent = {
     navLinks: [
       { name: "Home", href: "#home" },
       { name: "About", href: "#about" },
+      { name: "Leadership", href: "#leadership" },
       { name: "Products", href: "#products" },
       { name: "Zaara Brand", href: "#zaara" },
       { name: "Quality", href: "#quality" },
@@ -233,5 +234,38 @@ export const siteContent = {
       "Sunday: Closed",
     ],
     copyrightText: `© ${new Date().getFullYear()} Yashara Marketing. All rights reserved.`,
+  },
+  leadership: {
+    title: "Our Leadership",
+    subtitle: "Meet the visionary leaders driving Yashara Marketing's legacy of trust, quality, and growth.",
+    members: [
+      {
+        name: "Mr. Prem Lal",
+        role: "Founder",
+        tagline: "Founder – Yashara Marketing",
+        bio: [
+          "With over three decades of trusted presence in Sri Lanka's rice trading industry, Mr. Prem Lal is the visionary Founder of Yashara Marketing, a company built on integrity, consistency, and long-standing customer relationships. His entrepreneurial journey began with a passion for delivering premium-quality rice products to the Sri Lankan market while maintaining the highest standards of reliability and customer satisfaction.",
+          "Under his leadership, Yashara Marketing has evolved into a recognized name in the wholesale rice sector, specializing in the import and distribution of premium Basmati rice and selected rice varieties. Through strategic partnerships, market insight, and hands-on operational expertise, Mr. Prem Lal has successfully positioned the company as a trusted supplier to wholesalers, retailers, and businesses across the country.",
+          "Known for his practical business acumen and commitment to excellence, he continues to guide the company with a strong focus on quality, long-term relationships, and sustainable growth. His dedication and leadership remain the driving force behind the continued success and reputation of Yashara Marketing.",
+        ],
+        image: "/images/founder-prem-lal.jpeg",
+        experience: "30+",
+        experienceLabel: "Years of Excellence",
+      },
+      {
+        name: "Kushan Kumarasiri",
+        role: "Chief Business Consultant",
+        tagline: "Chief Business Consultant – Yashara Marketing",
+        bio: [
+          "Kushan Kumarasiri serves as the Chief Business Consultant of Yashara Marketing, bringing extensive experience in business development, strategic management, finance, compliance, and corporate operations. With over 15 years of professional exposure across banking, finance, investment advisory, marketing, and consultancy sectors, he plays a key role in driving the company's business growth strategy and corporate positioning.",
+          "Recognized for his strong analytical mindset and leadership capabilities, Kushan has contributed to multiple organizations in executive and senior management capacities, particularly within the Sri Lankan financial and corporate sectors. His expertise spans business consultation, market expansion, branding strategy, operational management, and customer relationship development.",
+          "At Yashara Marketing, he is responsible for strengthening business networks, exploring strategic partnerships, and guiding the company toward modern business practices and sustainable expansion. His vision combines traditional business values with innovative approaches, helping the company maintain its competitive edge in an evolving marketplace.",
+        ],
+        image: "/images/consultant-kushan.jpeg",
+        linkedin: "https://www.linkedin.com/in/kushankumarasiri/",
+        experience: "15+",
+        experienceLabel: "Years of Expertise",
+      },
+    ],
   },
 };

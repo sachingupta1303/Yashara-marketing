@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Leadership from "@/components/Leadership";
 import Products from "@/components/Products";
 import ZaaraHighlight from "@/components/ZaaraHighlight";
 import Quality from "@/components/Quality";
@@ -19,6 +20,7 @@ export default function Home() {
       <Header />
       <Hero />
       <About />
+      <Leadership />
       <Products />
       <ZaaraHighlight />
       <Quality />
